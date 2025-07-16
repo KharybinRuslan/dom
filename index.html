@@ -4,9 +4,6 @@
     <title>Проект "Комменты"</title>
     <meta charset="utf-8" />
     <link rel="stylesheet" href="styles.css" />
-    <style>
-
-    </style>
   </head>
 
   <body>
@@ -23,6 +20,7 @@
   </body>
 
   <script>
+    "use strict";
 
     // Массив комментариев
     let comments = [
@@ -47,22 +45,31 @@
     const textInput = document.querySelector('.add-form-text');
     const addButton = document.querySelector('.add-form-button');
 
-    // Функция для рендера комментариев
+    // Функция для экранирования HTML
+    function sanitize(input) {
+      return input
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#039;');
+      }
+
+    // Рендер комментариев
     function renderComments() {
       commentsList.innerHTML = '';
 
       comments.forEach((comment, index) => {
-        const commentHTML = document.createElement('li');
-        commentHTML.classList.add('comment');
+        const commentEl = document.createElement('li');
+        commentEl.classList.add('comment');
 
-        commentHTML.innerHTML = `
+        commentEl.innerHTML = `
           <div class="comment-header">
-            <div>${comment.name}</div>
+            <div>${sanitize(comment.name)}</div>
             <div>${comment.date}</div>
           </div>
           <div class="comment-body">
             <div class="comment-text">
-              ${comment.text}
+              ${sanitize(comment.text)}
             </div>
           </div>
           <div class="comment-footer">
@@ -73,9 +80,11 @@
           </div>
         `;
 
-        // Обработчик лайка
-        const likeButton = commentHTML.querySelector('.like-button');
-        likeButton.addEventListener('click', () => {
+        // Добавляем обработчик лайка
+        const likeButton = commentEl.querySelector('.like-button');
+        likeButton.addEventListener('click', (e) => {
+          e.stopPropagation(); // Останавливаем всплытие, чтобы не срабатывал клик по комментарию
+
           if (comment.isLiked) {
             comment.isLiked = false;
             comment.likes--;
@@ -86,19 +95,30 @@
           renderComments();
         });
 
-        commentsList.appendChild(commentHTML);
+        // Добавляем обработчик клика по комментарию (для ответа)
+        commentEl.addEventListener('click', () => {
+          const quote = `> ${comment.name}: ${comment.text}\n`;
+          textInput.value = quote;
+          nameInput.focus();
+        });
+
+        commentsList.appendChild(commentEl);
       });
     }
 
     // Обработчик добавления комментария
     addButton.addEventListener('click', () => {
-      const name = nameInput.value.trim();
-      const text = textInput.value.trim();
+      let name = nameInput.value.trim();
+      let text = textInput.value.trim();
 
       if (name === '' || text === '') {
         alert('Пожалуйста, заполните оба поля!');
         return;
       }
+
+      // Обрабатываем HTML в тексте и имени
+      name = sanitize(name);
+      text = sanitize(text);
 
       const now = new Date();
       const formattedDate = `${now.getDate().toString().padStart(2, '0')}.${(now.getMonth()+1).toString().padStart(2, '0')}.${now.getFullYear().toString().slice(-2)} ${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
