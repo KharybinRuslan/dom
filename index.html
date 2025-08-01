@@ -1,4 +1,4 @@
-<!DOCTYPE html> 
+<!doctype html>
 <html>
   <head>
     <title>Проект "Комменты"</title>
@@ -10,8 +10,16 @@
     <div class="container">
       <ul class="comments"></ul>
       <div class="add-form">
-        <input type="text" class="add-form-name" placeholder="Введите ваше имя" />
-        <textarea class="add-form-text" placeholder="Введите ваш комментарий" rows="4"></textarea>
+        <input
+          type="text"
+          class="add-form-name"
+          placeholder="Введите ваше имя"
+        />
+        <textarea
+          class="add-form-text"
+          placeholder="Введите ваш комментарий"
+          rows="4"
+        ></textarea>
         <div class="add-form-row">
           <button class="add-form-button">Написать</button>
         </div>
@@ -19,125 +27,5 @@
     </div>
   </body>
 
-  <script>
-    "use strict";
-
-    // Массив комментариев
-    let comments = [
-      {
-        name: 'Глеб Фокин',
-        date: '12.02.22 12:18',
-        text: 'Это будет первый комментарий на этой странице',
-        likes: 3,
-        isLiked: false,
-      },
-      {
-        name: 'Варвара Н.',
-        date: '13.02.22 19:22',
-        text: 'Мне нравится как оформлена эта страница! ❤',
-        likes: 75,
-        isLiked: true,
-      },
-    ];
-
-    const commentsList = document.querySelector('.comments');
-    const nameInput = document.querySelector('.add-form-name');
-    const textInput = document.querySelector('.add-form-text');
-    const addButton = document.querySelector('.add-form-button');
-
-    // Функция для экранирования HTML
-    function sanitize(input) {
-      return input
-        .replaceAll('&', '&amp;')
-        .replaceAll('<', '&lt;')
-        .replaceAll('"', '&quot;')
-        .replaceAll("'", '&#039;');
-      }
-
-    // Рендер комментариев
-    function renderComments() {
-      commentsList.innerHTML = '';
-
-      comments.forEach((comment, index) => {
-        const commentEl = document.createElement('li');
-        commentEl.classList.add('comment');
-
-        commentEl.innerHTML = `
-          <div class="comment-header">
-            <div>${sanitize(comment.name)}</div>
-            <div>${comment.date}</div>
-          </div>
-          <div class="comment-body">
-            <div class="comment-text">
-              ${sanitize(comment.text)}
-            </div>
-          </div>
-          <div class="comment-footer">
-            <div class="likes">
-              <span class="likes-counter">${comment.likes}</span>
-              <button class="like-button ${comment.isLiked ? '-active-like' : ''}"></button>
-            </div>
-          </div>
-        `;
-
-        // Добавляем обработчик лайка
-        const likeButton = commentEl.querySelector('.like-button');
-        likeButton.addEventListener('click', (e) => {
-          e.stopPropagation(); // Останавливаем всплытие, чтобы не срабатывал клик по комментарию
-
-          if (comment.isLiked) {
-            comment.isLiked = false;
-            comment.likes--;
-          } else {
-            comment.isLiked = true;
-            comment.likes++;
-          }
-          renderComments();
-        });
-
-        // Добавляем обработчик клика по комментарию (для ответа)
-        commentEl.addEventListener('click', () => {
-          const quote = `> ${comment.name}: ${comment.text}\n`;
-          textInput.value = quote;
-          nameInput.focus();
-        });
-
-        commentsList.appendChild(commentEl);
-      });
-    }
-
-    // Обработчик добавления комментария
-    addButton.addEventListener('click', () => {
-      let name = nameInput.value.trim();
-      let text = textInput.value.trim();
-
-      if (name === '' || text === '') {
-        alert('Пожалуйста, заполните оба поля!');
-        return;
-      }
-
-      // Обрабатываем HTML в тексте и имени
-      name = sanitize(name);
-      text = sanitize(text);
-
-      const now = new Date();
-      const formattedDate = `${now.getDate().toString().padStart(2, '0')}.${(now.getMonth()+1).toString().padStart(2, '0')}.${now.getFullYear().toString().slice(-2)} ${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
-
-      comments.push({
-        name,
-        date: formattedDate,
-        text,
-        likes: 0,
-        isLiked: false,
-      });
-
-      nameInput.value = '';
-      textInput.value = '';
-
-      renderComments();
-    });
-
-    // Первоначальный рендер
-    renderComments();
-  </script>
+<script type="module" src="./index.js"></script>
 </html>
