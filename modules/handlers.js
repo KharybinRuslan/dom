@@ -1,61 +1,33 @@
-import { comments } from "./comments-data.js";
-import { sanitize } from "./sanitize.js";
-import { renderComments } from "./render.js";
+// Навешивает обработчик на форму (submit)
+export function addCommentHandler(onSubmit) {
+    const form = document.querySelector('.add-form')
+    const nameInput = document.querySelector('.add-form-name')
+    const textInput = document.querySelector('.add-form-text')
+    const button = document.querySelector('.add-form-button')
 
-export function setLikeHandler(commentEl, comment) {
-  const likeButton = commentEl.querySelector(".like-button");
-  likeButton.addEventListener("click", (e) => {
-    e.stopPropagation();
-    comment.isLiked = !comment.isLiked;
-    comment.likes += comment.isLiked ? 1 : -1;
-    renderComments();
-  });
-}
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault()
 
-export function setReplyHandler(commentEl, comment) {
-  commentEl.addEventListener("click", () => {
-    const nameInput = document.querySelector(".add-form-name");
-    const textInput = document.querySelector(".add-form-text");
-    textInput.value = `> ${comment.name}: ${comment.text}\n`;
-    nameInput.focus();
-  });
-}
+        const name = nameInput.value.trim()
+        const text = textInput.value.trim()
 
-export function addCommentHandler() {
-  const nameInput = document.querySelector(".add-form-name");
-  const textInput = document.querySelector(".add-form-text");
-  const addButton = document.querySelector(".add-form-button");
+        if (name.length < 3 || text.length < 3) {
+            alert('Имя и текст должны быть не короче 3 символов')
+            return
+        }
 
-  addButton.addEventListener("click", () => {
-    const name = nameInput.value.trim();
-    const text = textInput.value.trim();
+        button.disabled = true
+        button.textContent = 'Отправка...'
 
-    if (name === "" || text === "") {
-      alert("Пожалуйста, заполните оба поля!");
-      return;
-    }
-
-    const now = new Date();
-    const formattedDate = `${now.getDate().toString().padStart(2, "0")}.${(
-      now.getMonth() + 1
-    )
-      .toString()
-      .padStart(2, "0")}.${now.getFullYear().toString().slice(-2)} ${now
-      .getHours()
-      .toString()
-      .padStart(2, "0")}:${now.getMinutes().toString().padStart(2, "0")}`;
-
-    comments.push({
-      name: sanitize(name),
-      date: formattedDate,
-      text: sanitize(text),
-      likes: 0,
-      isLiked: false,
-    });
-
-    nameInput.value = "";
-    textInput.value = "";
-
-    renderComments();
-  });
+        try {
+            await onSubmit(name, text) // отправляем через API
+            nameInput.value = ''
+            textInput.value = ''
+        } catch (err) {
+            alert(err?.message || 'Не удалось отправить комментарий')
+        } finally {
+            button.disabled = false
+            button.textContent = 'Написать'
+        }
+    })
 }
