@@ -1,10 +1,12 @@
 import { sanitize } from './sanitize.js'
 
-/**
- * Рендерит список комментариев (данные приходят с API)
- * @param {Array} comments - [{ id, date, likes, isLiked, text, author:{name} }]
- * @param {Function} rerender - функция, которую вызываем после локальных изменений
- */
+// Имитация запроса API
+function delay(interval = 300) {
+    return new Promise((resolve) => {
+        setTimeout(resolve, interval)
+    })
+}
+
 export function renderComments(comments, rerender) {
     const commentsList = document.querySelector('.comments')
     commentsList.innerHTML = ''
@@ -29,21 +31,33 @@ export function renderComments(comments, rerender) {
       <div class="comment-footer">
         <div class="likes">
           <span class="likes-counter">${likes}</span>
-          <button class="like-button ${comment.isLiked ? '-active-like' : ''}"></button>
+          <button class="like-button ${comment.isLiked ? '-active-like' : ''} ${comment.isLikeLoading ? '-loading-like' : ''}"></button>
         </div>
       </div>
     `
 
-        // Лайк — локально (сервер лайки не хранит)
-        li.querySelector('.like-button').addEventListener('click', (e) => {
+        const likeBtn = li.querySelector('.like-button')
+
+        likeBtn.addEventListener('click', (e) => {
             e.stopPropagation()
-            comment.isLiked = !comment.isLiked
-            comment.likes =
-                Number(comment.likes || 0) + (comment.isLiked ? 1 : -1)
+
+            // Если уже идет "загрузка" — ничего не делаем
+            if (comment.isLikeLoading) return
+
+            comment.isLikeLoading = true
             rerender()
+
+            delay(2000).then(() => {
+                comment.likes = comment.isLiked
+                    ? comment.likes - 1
+                    : comment.likes + 1
+                comment.isLiked = !comment.isLiked
+                comment.isLikeLoading = false
+                rerender()
+            })
         })
 
-        // Ответ — вставляем цитату в textarea
+        // Ответ
         li.addEventListener('click', () => {
             const textInput = document.querySelector('.add-form-text')
             textInput.value = `> ${name}\n${text}\n\n`

@@ -1,4 +1,4 @@
-// Навешивает обработчик на форму (submit)
+// Навешивает обработчик на форму (submit) и отдает управление наверх
 export function addCommentHandler(onSubmit) {
     const form = document.querySelector('.add-form')
     const nameInput = document.querySelector('.add-form-name')
@@ -16,18 +16,15 @@ export function addCommentHandler(onSubmit) {
             return
         }
 
+        // На случай двойных кликов до скрытия формы (доп. защита)
         button.disabled = true
-        button.textContent = 'Отправка...'
 
         try {
-            await onSubmit(name, text) // отправляем через API
+            await onSubmit(name, text) // UI-лоадер и скрытие формы делает index.js
             nameInput.value = ''
             textInput.value = ''
-        } catch (err) {
-            alert(err?.message || 'Не удалось отправить комментарий')
         } finally {
             button.disabled = false
-            button.textContent = 'Написать'
         }
     })
 }
