@@ -156,3 +156,8 @@ body {
   pointer-events: none; /* чтобы не кликали во время анимации */
 }
 
+.status { 
+    margin: 12px 0; 
+    opacity: .8 
+}
+
