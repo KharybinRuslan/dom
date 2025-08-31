@@ -1,4 +1,3 @@
-// Навешивает обработчик на форму (submit) и отдает управление наверх
 export function addCommentHandler(onSubmit) {
     const form = document.querySelector('.add-form')
     const nameInput = document.querySelector('.add-form-name')
@@ -21,10 +20,47 @@ export function addCommentHandler(onSubmit) {
 
         try {
             await onSubmit(name, text) // UI-лоадер и скрытие формы делает index.js
-            nameInput.value = ''
             textInput.value = ''
+            if (!nameInput.readOnly) {
+                nameInput.value = ''
+            }
         } finally {
             button.disabled = false
         }
     })
+}
+
+// Функция для отображения ссылки на авторизацию
+export function renderAuthLink(onAuthClick) {
+    const container = document.querySelector('.container')
+
+    // Проверяем, есть ли уже ссылка на авторизацию
+    let authLink = document.querySelector('.auth-link')
+
+    if (!authLink) {
+        authLink = document.createElement('div')
+        authLink.className = 'auth-link'
+        container.appendChild(authLink)
+    }
+
+    authLink.innerHTML = `
+        <p class="auth-message">
+            Чтобы добавить комментарий, 
+            <a href="#" class="auth-link-text">авторизуйтесь</a>
+        </p>
+    `
+
+    const linkElement = authLink.querySelector('.auth-link-text')
+    linkElement.addEventListener('click', (e) => {
+        e.preventDefault()
+        onAuthClick()
+    })
+}
+
+// Функция для скрытия ссылки на авторизацию
+export function hideAuthLink() {
+    const authLink = document.querySelector('.auth-link')
+    if (authLink) {
+        authLink.remove()
+    }
 }

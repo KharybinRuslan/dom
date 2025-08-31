@@ -136,28 +136,162 @@ body {
     opacity: 0.9;
 }
 
+.add-form-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: #ccc;
+}
+
 @keyframes rotating {
-  from {
-    transform: rotate(0deg);
-  }
-  25% {
-    transform: rotate(30deg);
-  }
-  75% {
-    transform: rotate(-30deg);
-  }
-  to {
-    transform: rotate(0deg);
-  }
+    from {
+        transform: rotate(0deg);
+    }
+    25% {
+        transform: rotate(30deg);
+    }
+    75% {
+        transform: rotate(-30deg);
+    }
+    to {
+        transform: rotate(0deg);
+    }
 }
 
 .like-button.-loading-like {
-  animation: rotating 0.8s linear infinite;
-  pointer-events: none; /* чтобы не кликали во время анимации */
+    animation: rotating 0.8s linear infinite;
+    pointer-events: none; /* чтобы не кликали во время анимации */
 }
 
-.status { 
-    margin: 12px 0; 
-    opacity: .8 
+.status {
+    margin: 12px 0;
+    opacity: 0.8;
 }
 
+/* Стили для заголовка с информацией о пользователе */
+.header {
+    padding: 20px;
+    background-color: #f5f5f5;
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 20px;
+}
+
+.user-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.user-name {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+}
+
+.logout-button {
+    padding: 8px 16px;
+    background-color: #ff6b6b;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.logout-button:hover {
+    background-color: #ff5252;
+}
+
+/* Стили для ссылки на авторизацию */
+.auth-link {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.auth-message {
+    font-size: 16px;
+    color: #666;
+    margin: 0;
+}
+
+.auth-link-text {
+    color: #bcec30;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.auth-link-text:hover {
+    text-decoration: underline;
+}
+
+/* Стили для страницы входа */
+.login-page {
+    max-width: 400px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+.login-title {
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.login-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.login-label {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+}
+
+.login-input {
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+.login-input:focus {
+    outline: none;
+    border-color: #bcec30;
+}
+
+.login-form-row {
+    display: flex;
+    justify-content: center;
+}
+
+.login-button {
+    padding: 12px 24px;
+    background-color: #bcec30;
+    color: #333;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: opacity 0.3s;
+}
+
+.login-button:hover {
+    opacity: 0.9;
+}
+
+.login-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

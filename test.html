@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="utf-8" />
+        <title>Тест авторизации</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                max-width: 800px;
+                margin: 0 auto;
+                padding: 20px;
+            }
+            .test-section {
+                margin: 20px 0;
+                padding: 15px;
+                border: 1px solid #ddd;
+                border-radius: 8px;
+            }
+            .test-button {
+                background-color: #bcec30;
+                color: #333;
+                border: none;
+                padding: 10px 20px;
+                border-radius: 8px;
+                cursor: pointer;
+                margin: 5px;
+            }
+            .test-button:hover {
+                opacity: 0.9;
+            }
+            .result {
+                margin-top: 10px;
+                padding: 10px;
+                background-color: #f5f5f5;
+                border-radius: 4px;
+            }
+        </style>
+    </head>
+
+    <body>
+        <h1>Тест функциональности авторизации</h1>
+
+        <div class="test-section">
+            <h3>1. Проверка API v2</h3>
+            <button class="test-button" onclick="testFetchComments()">
+                Загрузить комментарии
+            </button>
+            <div id="comments-result" class="result"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>2. Тест авторизации</h3>
+            <input
+                type="text"
+                id="test-login"
+                placeholder="Логин"
+                value="testuser"
+            />
+            <input
+                type="password"
+                id="test-password"
+                placeholder="Пароль"
+                value="testpass"
+            />
+            <button class="test-button" onclick="testLogin()">Войти</button>
+            <div id="login-result" class="result"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>3. Переход к основному приложению</h3>
+            <a
+                href="index.html"
+                class="test-button"
+                style="text-decoration: none; display: inline-block"
+                >Открыть приложение</a
+            >
+        </div>
+
+        <script type="module">
+            import { fetchComments, loginUser } from './api.js'
+
+            window.testFetchComments = async function () {
+                const resultDiv = document.getElementById('comments-result')
+                resultDiv.textContent = 'Загрузка...'
+
+                try {
+                    const comments = await fetchComments()
+                    resultDiv.textContent = `Успешно загружено ${comments.length} комментариев`
+                } catch (error) {
+                    resultDiv.textContent = `Ошибка: ${error.message}`
+                }
+            }
+
+            window.testLogin = async function () {
+                const resultDiv = document.getElementById('login-result')
+                const login = document.getElementById('test-login').value
+                const password = document.getElementById('test-password').value
+
+                resultDiv.textContent = 'Выполняется вход...'
+
+                try {
+                    const user = await loginUser({ login, password })
+                    resultDiv.textContent = `Успешный вход: ${user.name}`
+                } catch (error) {
+                    resultDiv.textContent = `Ошибка входа: ${error.message}`
+                }
+            }
+        </script>
+    </body>
+</html>
